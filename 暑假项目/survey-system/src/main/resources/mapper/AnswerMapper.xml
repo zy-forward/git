@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.survey.mapper.AnswerMapper">
+
+    <resultMap id="BaseResultMap" type="com.survey.entity.Answer">
+        <id column="answer_id" property="answerId"/>
+        <result column="survey_id" property="surveyId"/>
+        <result column="user_id" property="userId"/>
+        <result column="fill_ip" property="fillIp"/>
+        <result column="submit_time" property="submitTime"/>
+    </resultMap>
+
+    <select id="selectBySurveyId" resultMap="BaseResultMap">
+        SELECT * FROM t_answer WHERE survey_id = #{surveyId} ORDER BY submit_time DESC
+    </select>
+
+    <select id="countBySurveyId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM t_answer WHERE survey_id = #{surveyId}
+    </select>
+
+    <select id="selectByUserIdAndSurveyId" resultMap="BaseResultMap">
+        SELECT * FROM t_answer WHERE user_id = #{userId} AND survey_id = #{surveyId} LIMIT 1
+    </select>
+
+    <select id="selectByIpAndSurveyId" resultMap="BaseResultMap">
+        SELECT * FROM t_answer WHERE fill_ip = #{fillIp} AND survey_id = #{surveyId} AND user_id IS NULL LIMIT 1
+    </select>
+
+</mapper>

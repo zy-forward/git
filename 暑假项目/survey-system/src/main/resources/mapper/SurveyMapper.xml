@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.survey.mapper.SurveyMapper">
+
+    <resultMap id="BaseResultMap" type="com.survey.entity.Survey">
+        <id column="survey_id" property="surveyId"/>
+        <result column="creator_id" property="creatorId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="deadline" property="deadline"/>
+        <result column="is_anonymous" property="isAnonymous"/>
+        <result column="jump_logic" property="jumpLogic"/>
+        <result column="creator_account" property="creatorAccount"/>
+    </resultMap>
+
+    <select id="selectByCreatorId" resultMap="BaseResultMap">
+        SELECT * FROM t_survey WHERE creator_id = #{creatorId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAllWithCreator" resultMap="BaseResultMap">
+        SELECT s.*, u.username AS creator_account
+        FROM t_survey s
+        LEFT JOIN t_user u ON s.creator_id = u.user_id
+        ORDER BY s.create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.survey.mapper.AnswerItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.survey.entity.AnswerItem">
+        <id column="item_id" property="itemId"/>
+        <result column="answer_id" property="answerId"/>
+        <result column="question_id" property="questionId"/>
+        <result column="answer_content" property="answerContent"/>
+    </resultMap>
+
+    <select id="selectByAnswerId" resultMap="BaseResultMap">
+        SELECT * FROM t_answer_item WHERE answer_id = #{answerId}
+    </select>
+
+    <select id="selectByQuestionId" resultMap="BaseResultMap">
+        SELECT * FROM t_answer_item WHERE question_id = #{questionId}
+    </select>
+
+</mapper>

@@ -1,0 +1,13 @@
+.idea/
+*.iml
+.vscode/
+node_modules/
+dist/
+target/
+.m2/
+apache-maven-*/
+*.zip
+*.jar
+*.class
+.DS_Store
+Thumbs.db
